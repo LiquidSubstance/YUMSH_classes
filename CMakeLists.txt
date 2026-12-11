@@ -7,8 +7,7 @@ include_directories(.)
 
 add_executable(
         YUMSH_classes
-        Trie.cpp
         Trie.h
         Trie_module.cpp
-
+        tests.cpp
 )
