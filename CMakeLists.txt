@@ -12,4 +12,5 @@ add_executable(YUMSH_classes
         List.h
         UnorderedMap.h
         UnorderedMap_module.cpp
+        task.cpp
 )

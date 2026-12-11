@@ -1,4 +1,5 @@
 #include "BST.h"
+#include "List.h"
 #include <iostream>
 
 using namespace std;
