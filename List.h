@@ -16,9 +16,9 @@ public:
 
     void set_key(int key);
 
-    int get_val();
+    int get_value();
 
-    void set_val(int value);
+    void set_value(int value);
 
     ListNode *get_next();
 

@@ -3,9 +3,7 @@ using namespace std;
 
 ListNode:: ListNode(int key, int value, ListNode *next): key(key), value(value), next(next) {}
 
-ListNode::~ListNode() {
-    delete next;
-}
+ListNode::~ListNode() {}
 
 ListNode *ListNode::get_next() {
     return next;
@@ -22,11 +20,11 @@ void ListNode::set_key(int key) {
     this->key = key;
 }
 
-void ListNode::get_val() {
+int ListNode::get_value() {
     return value;
 }
 
-void ListNode::set_val(int value) {
+void ListNode::set_value(int value) {
     this->value = value;
 }
 
@@ -34,11 +32,16 @@ List:: List(): head(nullptr), sz(0) {}
 List:: ~List() {
     clear();
 }
+
 void List:: clear() {
-    for (ListNode *cur = head ; cur != nullptr ; cur = cur->get_next()) {
+    ListNode *cur = head;
+    while (cur != nullptr) {
+        ListNode *next = cur->get_next();
         delete cur;
+        cur = next;
     }
     head = nullptr;
+    sz = 0;
 }
 
 int List::size() {
@@ -72,6 +75,7 @@ void List::insert(int key, int value) {
         cur = cur->get_next();
     }
     cur->set_next(new ListNode(key, value, nullptr));
+    sz++;
 }
 
 int List::get(int key) {
@@ -80,7 +84,7 @@ int List::get(int key) {
     }
     for (ListNode *cur = head ; cur != nullptr ; cur = cur->get_next()) {
         if (cur->get_key() == key) {
-            return cur->get_val();
+            return cur->get_value();
         }
     }
 }
@@ -89,11 +93,17 @@ void List::remove(int key) {
     if (!contains(key)) {
         throw "Key not found";
     }
-    ListNode *prev = head;
+    ListNode *prev = nullptr;
     for (ListNode *cur = head ; cur != nullptr ; cur = cur->get_next()) {
         if (cur->get_key() == key) {
-            prev->set_next(cur->get_next());
+            if (prev == nullptr) {
+                head = cur->get_next();
+            } else {
+                prev->set_next(cur->get_next());
+            }
             delete cur;
+            sz--;
+            return;
         }
         prev = cur;
     }
@@ -105,9 +115,8 @@ void List::update(int key, int value) {
     }
     for (ListNode *cur = head ; cur != nullptr ; cur = cur->get_next()) {
         if (cur->get_key() == key) {
-            cur->set_val(value);
+            cur->set_value(value);
             return;
         }
     }
 }
-
