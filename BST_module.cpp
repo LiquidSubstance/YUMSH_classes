@@ -162,6 +162,18 @@ void BST::clear(BST_node *cur) {
     delete cur;
 }
 
+void BST::copy_to_list(BST_node *cur, List *destination) {
+    if (cur == nullptr) {
+        return;
+    }
+
+    copy_to_list(cur->get_left(), destination);
+
+    destination->insert(cur->get_key(), cur->get_value());
+
+    copy_to_list(cur->get_right(), destination);
+}
+
 BST::~BST() {
     clear(root);
     root = nullptr;

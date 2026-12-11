@@ -1,4 +1,6 @@
 #pragma once
+#include "List.h"
+
 
 class BST_node {
 private:
@@ -40,7 +42,7 @@ public:
     bool empty();
     int size(BST_node *cur);
     void clear(BST_node *cur);
-    void copy_to_list(BST_node *cur, LinkedList *destination);
+    void copy_to_list(BST_node *cur, List *destination);
 
     ~BST();
 };

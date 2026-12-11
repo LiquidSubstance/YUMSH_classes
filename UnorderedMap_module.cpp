@@ -27,7 +27,7 @@ void Bucket::convert_to_tree() {
 
 void Bucket::convert_to_list() {
     List *new_list = new List();
-    tree->copy_to_list(new_list);
+    tree->copy_to_list(tree->get_root(), new_list);
 
     delete tree;
     tree = nullptr;
@@ -35,7 +35,11 @@ void Bucket::convert_to_list() {
 }
 
 int Bucket::size() {
-    return list->size() + tree->size(tree->get_root());
+    if (tree != nullptr) {
+        return tree->size(tree->get_root());
+    }
+
+    return list->size();
 }
 
 bool Bucket::contains(int key) {
@@ -112,7 +116,7 @@ void Bucket::copy_to_list(List *a) {
         return;
     }
 
-    tree->copy_to_list(a);
+    tree->copy_to_list(tree->get_root(), a);
 }
 
 UnorderedMap::UnorderedMap() {
@@ -149,6 +153,11 @@ void UnorderedMap::rehash() {
         delete elements;
         i++;
     }
+
+    delete [] buckets;
+    buckets = new_buckets;
+    bucket_count = new_bucket_count;
+    load_factor = double(sz) / bucket_count;
 }
 
 void UnorderedMap::insert(int key, int value) {
@@ -202,3 +211,6 @@ int UnorderedMap::size() {
     return sz;
 }
 
+UnorderedMap::~UnorderedMap() {
+    delete[] buckets;
+}
