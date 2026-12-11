@@ -2,13 +2,13 @@
 #include <iostream>
 using namespace std;
 
-StackNode::StackNode(double v): value(v), next(nullptr) {}
+StackNode::StackNode(int v): value(v), next(nullptr) {}
 
-double StackNode::get_value() {
+int StackNode::get_value() {
     return value;
 }
 
-void StackNode::set_value(double v) {
+void StackNode::set_value(int v) {
     value = v;
 }
 
@@ -22,10 +22,6 @@ void StackNode::set_next(StackNode* n) {
 
 void Stack::set_top(StackNode* t) {
     top = t;
-}
-
-void Stack::set_size(int c) {
-    sz = c;
 }
 
 Stack::Stack(): top(nullptr), sz(0) {}
@@ -45,7 +41,7 @@ StackNode* Stack::get_top() {
     return top;
 }
 
-void Stack::push_front(double v) {
+void Stack::push_front(int v) {
     StackNode* node = new StackNode(v);
     node->set_next(top);
     set_top(node);
@@ -81,7 +77,7 @@ void Stack::clear() {
         cur = next;
     }
     set_top(nullptr);
-    set_size(0);
+    sz = 0;
 }
 
 Stack::~Stack() {

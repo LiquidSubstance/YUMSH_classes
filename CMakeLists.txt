@@ -8,4 +8,5 @@ include_directories(.)
 add_executable(YUMSH_classes
         Stack.h
         Stack_module.cpp
-        Stack.cpp)
+        tests.cpp
+)

@@ -2,15 +2,15 @@
 
 class StackNode {
 private:
-    double value;
+    int value;
     StackNode* next;
 public:
 
-    StackNode(double v);
+    StackNode(int v);
 
-    double get_value();
+    int get_value();
 
-    void set_value(double v);
+    void set_value(int v);
 
     StackNode* get_next();
 
@@ -23,8 +23,6 @@ private:
     int sz;
 
     void set_top(StackNode* t);
-
-    void set_size(int c);
 public:
 
     Stack();
@@ -35,7 +33,7 @@ public:
 
     StackNode* get_top();
 
-    void push_front(double v);
+    void push_front(int v);
 
     bool pop_front();
 
