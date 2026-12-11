@@ -3,7 +3,15 @@
 
 using namespace std;
 
-BST_node::BST_node(int v) : value(v), left(nullptr), right(nullptr) {
+BST_node::BST_node(int key, int value) : key(key), value(value), left(nullptr), right(nullptr) {
+}
+
+int BST_node::get_key() {
+    return key;
+}
+
+void BST_node::set_key(int key) {
+    this->key = key;
 }
 
 int BST_node::get_value() {
@@ -37,13 +45,13 @@ BST_node *BST::get_root() {
     return root;
 }
 
-BST_node *BST::contains(int v) {
+BST_node *BST::contains(int key) {
     BST_node *cur = root;
     while (cur != nullptr) {
-        if (cur->get_value() == v) {
+        if (cur->get_key() == key) {
             return cur;
         }
-        if (cur->get_value() < v) {
+        if (cur->get_key() < key) {
             cur = cur->get_right();
         } else {
             cur = cur->get_left();
@@ -52,27 +60,34 @@ BST_node *BST::contains(int v) {
     return cur;
 }
 
-void BST::insert(int v) {
-    if (contains(v) != nullptr) {
+int BST::get(int key) {
+    if (contains(key) == nullptr) {
+        throw "Trying to get an unexisting element from BST";
+    }
+    return contains(key)->get_value();
+}
+
+void BST::insert(int key, int value) {
+    if (contains(key) != nullptr) {
         throw "Trying to add an already existing element to BST";
     }
 
     BST_node *cur = root;
     if (cur == nullptr) {
-        root = new BST_node(v);
+        root = new BST_node(key, value);
         return;
     }
 
     while (cur != nullptr) {
-        if (v < cur->get_value()) {
+        if (key < cur->get_key()) {
             if (cur->get_left() == nullptr) {
-                cur->set_left(new BST_node(v));
+                cur->set_left(new BST_node(key, value));
                 return;
             }
             cur = cur->get_left();
         } else {
             if (cur->get_right() == nullptr) {
-                cur->set_right(new BST_node(v));
+                cur->set_right(new BST_node(key, value));
                 return;
             }
             cur = cur->get_right();
@@ -80,18 +95,18 @@ void BST::insert(int v) {
     }
 }
 
-void BST::erase(int v) {
-    if (contains(v) == nullptr) {
+void BST::remove(int key) {
+    if (contains(key) == nullptr) {
         throw "Trying to delete an unexisting element from BST";
     }
     BST_node *cur = root;
     BST_node *prev = nullptr;
     while (cur != nullptr) {
-        if (cur->get_value() == v) {
+        if (cur->get_key() == key) {
             break;
         }
         prev = cur;
-        if (v < cur->get_value()) {
+        if (key < cur->get_key()) {
             cur = cur->get_left();
         } else {
             cur = cur->get_right();
@@ -105,6 +120,7 @@ void BST::erase(int v) {
             r = r->get_left();
         }
         cur->set_value(r->get_value());
+        cur->set_key(r->get_key());
         cur = r;
         prev = rp;
     }
@@ -126,16 +142,6 @@ void BST::erase(int v) {
     cur->set_right(nullptr);
     delete cur;
 }
-
-void BST::print(BST_node *cur) {
-    if (cur == nullptr) {
-        return;
-    }
-    print(cur->get_left());
-    cout << cur->get_value() << " ";
-    print(cur->get_right());
-}
-
 bool BST::empty() {
     return root == nullptr;
 }
@@ -158,4 +164,5 @@ void BST::clear(BST_node *cur) {
 
 BST::~BST() {
     clear(root);
+    root = nullptr;
 }

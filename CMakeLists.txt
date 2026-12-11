@@ -7,10 +7,9 @@ include_directories(.)
 
 add_executable(YUMSH_classes
         BST.h
-        BST.cpp
         BST_module.cpp
         List_module.cpp
         List.h
-        PrimitiveMap.h
-        PrimitiveMap_module.cpp
+        UnorderedMap.h
+        UnorderedMap_module.cpp
 )

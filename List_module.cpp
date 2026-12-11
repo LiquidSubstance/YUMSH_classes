@@ -22,11 +22,11 @@ void ListNode::set_key(int key) {
     this->key = key;
 }
 
-void ListNode::get_val() {
+void ListNode::get_value() {
     return value;
 }
 
-void ListNode::set_val(int value) {
+void ListNode::set_value(int value) {
     this->value = value;
 }
 
@@ -34,6 +34,11 @@ List:: List(): head(nullptr), sz(0) {}
 List:: ~List() {
     clear();
 }
+
+ListNode *List::get_head() {
+    return head;
+}
+
 void List:: clear() {
     for (ListNode *cur = head ; cur != nullptr ; cur = cur->get_next()) {
         delete cur;
@@ -80,7 +85,7 @@ int List::get(int key) {
     }
     for (ListNode *cur = head ; cur != nullptr ; cur = cur->get_next()) {
         if (cur->get_key() == key) {
-            return cur->get_val();
+            return cur->get_value();
         }
     }
 }
@@ -105,7 +110,7 @@ void List::update(int key, int value) {
     }
     for (ListNode *cur = head ; cur != nullptr ; cur = cur->get_next()) {
         if (cur->get_key() == key) {
-            cur->set_val(value);
+            cur->set_value(value);
             return;
         }
     }
