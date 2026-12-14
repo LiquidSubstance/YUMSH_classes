@@ -1,0 +1,29 @@
+#include "Email.h"
+#include <bits/stdc++.h>
+using namespace std;
+
+string Email::get_subject() {
+    return subject;
+}
+
+void Email::set_subject(string subject) {
+    this->subject = subject;
+}
+
+string Email::type() {
+    return "email";
+}
+
+int Email::cost() {
+    return 0;
+}
+
+string Email::preview() {
+    string ans = subject + " ";
+    for (int i = 0; i < 20; i++) {
+        ans += get_text()[min(i, int(get_text().size()))];
+    }
+    return ans;
+}
+
+Email::~Email() = default;
