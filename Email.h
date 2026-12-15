@@ -7,6 +7,8 @@ class Email: public Message {
 private:
     string subject;
 public:
+    Email(string sender, string recipient, string text, string subject);
+
     string get_subject();
     void set_subject(string subject);
 

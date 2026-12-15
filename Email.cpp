@@ -2,6 +2,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+Email::Email(string sender, string recipient, string text, string subject): Message(sender, recipient, text), subject(subject) {}
+
 string Email::get_subject() {
     return subject;
 }

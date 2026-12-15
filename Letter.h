@@ -1,13 +1,19 @@
-//
-// Created by PC on 15.12.2026.
-//
+#pragma once
+#include <bits/stdc++.h>
+#include "Message.h"
+using namespace std;
 
-#ifndef YUMSH_CLASSES_LETTER_H
-#define YUMSH_CLASSES_LETTER_H
+class Letter: public Message {
+private:
+    string address;
+public:
+    Letter(string sender, string recipient, string text, string address);
 
+    string get_address();
+    void set_address(string address);
 
-class Letter {
+    string type() override;
+    int cost() override;
+
+    ~Letter();
 };
-
-
-#endif //YUMSH_CLASSES_LETTER_H
