@@ -1,8 +1,9 @@
 #include "Letter.h"
+#include "User.h"
 #include <bits/stdc++.h>
 using namespace std;
 
-Letter::Letter(string sender, string recipient, string text, string address): Message(sender, recipient, text), address(address) {}
+Letter::Letter(User* sender, User* recipient, string text, string address): Message(sender, recipient, text), address(address) {}
 
 string Letter::get_address() {
     return address;

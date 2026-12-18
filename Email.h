@@ -1,13 +1,15 @@
 #pragma once
-#include <bits/stdc++.h>
 #include "Message.h"
+#include <bits/stdc++.h>
 using namespace std;
+
+class User;
 
 class Email: public Message {
 private:
     string subject;
 public:
-    Email(string sender, string recipient, string text, string subject);
+    Email(User* sender, User* recipient, string text, string subject);
 
     string get_subject();
     void set_subject(string subject);

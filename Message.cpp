@@ -1,17 +1,17 @@
 #include <bits/stdc++.h>
 using namespace std;
-
+#include "User.h"
 #include "Message.h"
 
-Message::Message(string sender, string recipient, string text): sender(sender), recipient(recipient), text(text) {}
+Message::Message(User* sender, User* recipient, string text): sender(sender), recipient(recipient), text(text) {}
 
 Message::~Message() = default;
 
-string Message::get_sender() {
+User* Message::get_sender() {
     return sender;
 }
 
-string Message::get_recipient() {
+User* Message::get_recipient() {
     return recipient;
 }
 
@@ -19,11 +19,11 @@ string Message::get_text() {
     return text;
 }
 
-void Message::set_sender(string sender) {
+void Message::set_sender(User* sender) {
     this->sender = sender;
 }
 
-void Message::set_recipient(string recipient) {
+void Message::set_recipient(User* recipient) {
     this->recipient = recipient;
 }
 

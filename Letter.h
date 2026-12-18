@@ -3,11 +3,13 @@
 #include "Message.h"
 using namespace std;
 
+class User;
+
 class Letter: public Message {
 private:
     string address;
 public:
-    Letter(string sender, string recipient, string text, string address);
+    Letter(User* sender, User* recipient, string text, string address);
 
     string get_address();
     void set_address(string address);
