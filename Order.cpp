@@ -37,10 +37,12 @@ double Order::total() {
     for (auto x : items) {
         s += x.second + payment->commission(x.second);
     }
+    return s;
 }
 
 string Order::receipt() {
     if (payment == nullptr) {
+        cout << "error" << endl;
         throw "Не выбрана система оплаты";
     }
     return "Покупатель: " + payment->get_owner() + ", метод оплаты: " + payment->get_name() + ", стоимость покупки: " + to_string(subtotal()) + ", тоговая сумма покупки: " + to_string(total());
