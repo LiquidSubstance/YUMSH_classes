@@ -18,5 +18,7 @@ add_executable(YUMSH_classes
         Order.cpp
         Order.h
         main.cpp
-
+        tests.cpp
+        doctest.cpp
+        doctest.h
 )

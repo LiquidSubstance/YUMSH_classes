@@ -5,10 +5,6 @@ Order::Order(PaymentSystem *payment): payment(payment) {}
 
 Order::~Order() = default;
 
-set<pair<string, double>> Order::get_items() {
-    return items;
-}
-
 void Order::set_payment(PaymentSystem *payment) {
     this->payment = payment;
 }

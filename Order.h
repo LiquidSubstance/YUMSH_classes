@@ -11,7 +11,6 @@ private:
 public:
     Order(PaymentSystem* payment);
     ~Order();
-    set<pair<string, double>> get_items();
 
     void set_payment(PaymentSystem* payment);
 
